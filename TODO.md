@@ -10,9 +10,9 @@ Aligned with [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) (Phase 1).
 - [x] Set `output: 'export'` and `images: { unoptimized: true }` in `frontend/next.config.ts` so `pnpm build` outputs static files to `frontend/out/` — [Static Exports](https://nextjs.org/docs/app/guides/static-exports) & [`images.unoptimized`](https://nextjs.org/docs/app/api-reference/config/next-config-js/images#unoptimized)
 
 ## 2. Design System & Theme Tokens (`shadcn/ui` + CSS Variables)
-- [ ] Initialize `shadcn/ui` inside `frontend/` with `pnpm dlx shadcn@latest init` (enable CSS variables) — [shadcn/ui Next.js Installation](https://ui.shadcn.com/docs/installation/next) & [CLI Docs](https://ui.shadcn.com/docs/cli)
-- [ ] Customize the generated light-theme CSS variables (`--background`, `--foreground`, `--primary`, `--radius`, etc.) in `frontend/app/globals.css` so `--primary` can be overridden from `siteSettings.accentColor` — [shadcn/ui Theming](https://ui.shadcn.com/docs/theming) & [Tailwind Theme Variables](https://tailwindcss.com/docs/theme)
-- [ ] Add only the base primitives you need as you go (e.g. `pnpm dlx shadcn@latest add button card badge input select`), stored in `frontend/components/ui/`
+- [x] Initialize `shadcn/ui` inside `frontend/` with `pnpm dlx shadcn@latest init` (enable CSS variables) — [shadcn/ui Next.js Installation](https://ui.shadcn.com/docs/installation/next) & [CLI Docs](https://ui.shadcn.com/docs/cli)
+- [x] Customize the generated light-theme CSS variables (`--background`, `--foreground`, `--primary`, `--radius`, etc.) in `frontend/app/globals.css` so `--primary` can be overridden from `siteSettings.accentColor` — [shadcn/ui Theming](https://ui.shadcn.com/docs/theming) & [Tailwind Theme Variables](https://tailwindcss.com/docs/theme)
+- [x] Add only the base primitives you need as you go (e.g. `pnpm dlx shadcn@latest add button card badge input select`), stored in `frontend/components/ui/`
 
 ## 3. App Router Bilingual Folders (`/` and `/en/`)
 - [ ] Create root `frontend/app/layout.tsx` and placeholder `page.tsx` files for `/`, `/mobil`, `/en`, and `/en/cars` — [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
