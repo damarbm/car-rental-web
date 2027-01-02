@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { t } from "@/i18n";
 import { MOCK_CARS } from "@/lib/mock-data";
 
 export const metadata: Metadata = {
-  title: "Car Catalog | Airport Pickup & Car Rental",
-  description:
-    "Browse our airport pickup and with-driver rental fleet with transparent IDR pricing.",
+  title: `${t("en", "catalog.title")} | ${t("en", "site.title")}`,
+  description: t("en", "catalog.subtitle"),
 };
 
 export default function EnglishCarsPage() {
@@ -15,10 +15,10 @@ export default function EnglishCarsPage() {
       className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center gap-6 px-6 py-16"
     >
       <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Car Catalog</h1>
-        <p className="text-muted-foreground">
-          Temporary dummy fleet for airport pickup &amp; with-driver car rental.
-        </p>
+        <h1 className="text-3xl font-semibold tracking-tight">
+          {t("en", "catalog.title")}
+        </h1>
+        <p className="text-muted-foreground">{t("en", "catalog.subtitle")}</p>
       </div>
       <ul className="grid gap-3 sm:grid-cols-2">
         {MOCK_CARS.map((car) => (
@@ -29,7 +29,8 @@ export default function EnglishCarsPage() {
             >
               <p className="font-medium">{car.name}</p>
               <p className="text-sm text-muted-foreground">
-                {car.seats} seats · {car.transmission}
+                {car.seats} {t("en", "car.seats")} ·{" "}
+                {t("en", `transmission.${car.transmission}`)}
               </p>
             </Link>
           </li>
@@ -37,10 +38,10 @@ export default function EnglishCarsPage() {
       </ul>
       <nav aria-label="Navigation" className="flex flex-wrap gap-4 text-sm font-medium">
         <Link href="/en" className="text-primary underline-offset-4 hover:underline">
-          Back to Home
+          {t("en", "catalog.backHome")}
         </Link>
         <Link href="/mobil" className="text-muted-foreground underline-offset-4 hover:underline">
-          Bahasa Indonesia
+          {t("en", "lang.switch")}
         </Link>
       </nav>
     </main>

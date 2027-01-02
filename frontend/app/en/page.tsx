@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { t } from "@/i18n";
 
 export const metadata: Metadata = {
-  title: "Airport Pickup & Car Rental with Driver",
-  description:
-    "Reliable airport pickup and car rental with professional driver, transparent IDR pricing, and instant WhatsApp booking.",
+  title: t("en", "site.title"),
+  description: t("en", "site.description"),
 };
 
 export default function EnglishHomePage() {
@@ -15,22 +15,21 @@ export default function EnglishHomePage() {
     >
       <div className="space-y-2">
         <p className="text-sm font-medium text-muted-foreground">
-          Airport Pickup &amp; Car Rental with Driver
+          {t("en", "home.eyebrow")}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">
-          Reliable Airport Car Rental
+          {t("en", "home.title")}
         </h1>
         <p className="max-w-xl text-muted-foreground">
-          Clean fleet, punctual professional drivers, transparent IDR pricing,
-          and fast WhatsApp booking.
+          {t("en", "home.subtitle")}
         </p>
       </div>
       <nav aria-label="Main navigation" className="flex flex-wrap gap-4 text-sm font-medium">
         <Link href="/en/cars" className="text-primary underline-offset-4 hover:underline">
-          Browse Cars
+          {t("en", "home.ctaCatalog")}
         </Link>
         <Link href="/" className="text-muted-foreground underline-offset-4 hover:underline">
-          Bahasa Indonesia
+          {t("en", "lang.switch")}
         </Link>
       </nav>
     </main>

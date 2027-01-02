@@ -19,7 +19,7 @@ Aligned with [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) (Phase 1).
 - [x] Note: with `output: 'export'`, dynamic routes like `/mobil/[slug]` require `generateStaticParams()` — [Dynamic Routes](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes)
 
 ## 4. UI Dictionary (`frontend/i18n/`)
-- [ ] Create `id.ts`, `en.ts`, and a small `t()` lookup helper (no i18n middleware needed since static export has no server middleware) — [Next.js i18n Guide](https://nextjs.org/docs/app/guides/internationalization)
+- [x] Create `id.ts`, `en.ts`, and a small `t()` lookup helper (no i18n middleware needed since static export has no server middleware) — [Next.js i18n Guide](https://nextjs.org/docs/app/guides/internationalization)
 
 ## 5. Utility Helpers (`frontend/lib/`)
 - [ ] `formatIdr(amount)` using built-in `Intl.NumberFormat('id-ID', ...)` — [MDN `Intl.NumberFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)

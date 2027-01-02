@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { t } from "@/i18n";
 import { getMockCarBySlug, MOCK_CARS } from "@/lib/mock-data";
 
 export function generateStaticParams() {
@@ -14,10 +15,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const car = getMockCarBySlug(slug);
-  if (!car) return { title: "Car Not Found" };
+  if (!car) return { title: t("en", "car.notFound") };
 
   return {
-    title: `Rent ${car.name} with Driver | Airport Pickup Car Rental`,
+    title: `Rent ${car.name} with Driver | ${t("en", "site.title")}`,
     description: car.description,
   };
 }
@@ -38,14 +39,15 @@ export default async function EnglishCarDetailPage({
     >
       <div className="space-y-2">
         <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-          {car.category} · {car.seats} Seats · {car.transmission}
+          {car.category} · {car.seats} {t("en", "car.seats")} ·{" "}
+          {t("en", `transmission.${car.transmission}`)}
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">{car.name}</h1>
         <p className="max-w-2xl text-muted-foreground">{car.description}</p>
       </div>
 
-      <section aria-label="Pricing packages" className="space-y-3">
-        <h2 className="text-lg font-medium">Pricing Packages</h2>
+      <section aria-label={t("en", "car.packagesTitle")} className="space-y-3">
+        <h2 className="text-lg font-medium">{t("en", "car.packagesTitle")}</h2>
         <ul className="divide-y divide-border rounded-lg border border-border">
           {car.pricingPackages.map((pkg) => (
             <li
@@ -68,13 +70,13 @@ export default async function EnglishCarDetailPage({
 
       <nav aria-label="Navigation" className="flex flex-wrap gap-4 text-sm font-medium">
         <Link href="/en/cars" className="text-primary underline-offset-4 hover:underline">
-          Back to Car Catalog
+          {t("en", "car.backCatalog")}
         </Link>
         <Link
           href={`/mobil/${car.slug}`}
           className="text-muted-foreground underline-offset-4 hover:underline"
         >
-          Bahasa Indonesia
+          {t("en", "lang.switch")}
         </Link>
       </nav>
     </main>
