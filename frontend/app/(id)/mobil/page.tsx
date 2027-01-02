@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MOCK_CARS } from "@/lib/mock-data";
 
 export const metadata: Metadata = {
   title: "Katalog Mobil | Sewa Mobil Bandara",
@@ -13,9 +14,25 @@ export default function MobilPage() {
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Katalog Mobil</h1>
         <p className="text-muted-foreground">
-          Daftar armada akan segera ditampilkan di sini.
+          Pilihan armada sementara (data dummy) untuk antar jemput bandara &amp;
+          dengan supir.
         </p>
       </div>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {MOCK_CARS.map((car) => (
+          <li key={car.slug}>
+            <Link
+              href={`/mobil/${car.slug}`}
+              className="block rounded-lg border border-border p-4 transition-colors hover:bg-muted/50"
+            >
+              <p className="font-medium">{car.name}</p>
+              <p className="text-sm text-muted-foreground">
+                {car.seats} kursi · {car.transmission}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
       <nav aria-label="Navigasi" className="flex flex-wrap gap-4 text-sm font-medium">
         <Link href="/" className="text-primary underline-offset-4 hover:underline">
           Kembali ke Beranda
