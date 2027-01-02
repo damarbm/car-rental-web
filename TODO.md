@@ -15,8 +15,8 @@ Aligned with [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) (Phase 1).
 - [x] Add only the base primitives you need as you go (e.g. `pnpm dlx shadcn@latest add button card badge input select`), stored in `frontend/components/ui/`
 
 ## 3. App Router Bilingual Folders (`/` and `/en/`)
-- [ ] Create root `frontend/app/layout.tsx` and placeholder `page.tsx` files for `/`, `/mobil`, `/en`, and `/en/cars` — [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
-- [ ] Note: with `output: 'export'`, dynamic routes like `/mobil/[slug]` require `generateStaticParams()` — [Dynamic Routes](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes)
+- [x] Create root `frontend/app/layout.tsx` and placeholder `page.tsx` files for `/`, `/mobil`, `/en`, and `/en/cars` — [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
+- [x] Note: with `output: 'export'`, dynamic routes like `/mobil/[slug]` require `generateStaticParams()` — [Dynamic Routes](https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes)
 
 ## 4. UI Dictionary (`frontend/i18n/`)
 - [ ] Create `id.ts`, `en.ts`, and a small `t()` lookup helper (no i18n middleware needed since static export has no server middleware) — [Next.js i18n Guide](https://nextjs.org/docs/app/guides/internationalization)
